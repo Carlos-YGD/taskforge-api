@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     "users.apps.UsersConfig",
     "teams.apps.TeamsConfig",
     "projects.apps.ProjectsConfig",
+    "activity.apps.ActivityConfig",
 ]
 
 MIDDLEWARE = [
