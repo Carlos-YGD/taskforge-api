@@ -31,10 +31,14 @@ urlpatterns = [
 """
 
 from django.contrib import admin
-from django.urls import path
-from users.views import MeProfileView
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from teams.views import TeamViewSet, MembershipViewSet
 
+router = DefaultRouter()
+router.register(r"teams", TeamViewSet, basename="team")
+router.register(r"memberships", MembershipViewSet, basename="membership")
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("api/me/profile/", MeProfileView.as_view()),
+    path("api/", include(router.urls)),
 ]

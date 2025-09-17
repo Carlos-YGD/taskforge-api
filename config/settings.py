@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "tasks",
     "users.apps.UsersConfig",
+    "teams.apps.TeamsConfig",
 ]
 
 MIDDLEWARE = [
