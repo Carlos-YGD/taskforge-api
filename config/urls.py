@@ -33,11 +33,17 @@ urlpatterns = [
 from django.contrib import admin
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from teams.views import TeamViewSet, MembershipViewSet
+from projects.views import ProjectViewSet, TaskViewSet
+from teams.views import (
+    TeamViewSet,
+    MembershipViewSet,
+)  # if you already registered these
 
 router = DefaultRouter()
-router.register(r"teams", TeamViewSet, basename="team")
-router.register(r"memberships", MembershipViewSet, basename="membership")
+router.register(r"projects", ProjectViewSet, basename="project")
+router.register(r"tasks", TaskViewSet, basename="task")
+# router.register(r"teams", TeamViewSet, basename="team")
+# router.register(r"memberships", MembershipViewSet, basename="membership")
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/", include(router.urls)),

@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     "tasks",
     "users.apps.UsersConfig",
     "teams.apps.TeamsConfig",
+    "projects.apps.ProjectsConfig",
 ]
 
 MIDDLEWARE = [
