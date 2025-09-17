@@ -42,8 +42,8 @@ from teams.views import (
 router = DefaultRouter()
 router.register(r"projects", ProjectViewSet, basename="project")
 router.register(r"tasks", TaskViewSet, basename="task")
-# router.register(r"teams", TeamViewSet, basename="team")
-# router.register(r"memberships", MembershipViewSet, basename="membership")
+router.register(r"teams", TeamViewSet, basename="team")
+router.register(r"memberships", MembershipViewSet, basename="membership")
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/", include(router.urls)),
